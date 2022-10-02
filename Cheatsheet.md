@@ -85,6 +85,12 @@ const params = window.location.search.slice(1).split('&').reduce((acc, cur) => {
 find ./target -name '*.txt'
 ```
 
+### 更新日がちょうど10日のファイルを見つける
+
+```bash
+find . -mtime 10
+```
+
 ## ファイル
 
 ### ファイルが作成されたら実行
@@ -102,6 +108,14 @@ done
 ```bash
 fswatch your/file | while read LINE; do
   echo $LINE
+done
+```
+
+### 拡張子の変換
+
+```bash
+for f in *; do
+mv $f $f.txt;
 done
 ```
 
@@ -128,6 +142,78 @@ file=foo.mp4
 echo ${file##foo} # .mp4
 ```
 
+### 置換
+
+```bash
+sed -i -e "s/before/after/g" file.txt
+```
+
+### 行末に追加
+
+```bash
+sed -i -e "$a additional" file.txt
+```
+
+### 追記
+
+```bash
+cat >> file.txt << EOB
+Write something
+EOB
+```
+
+### lsで一覧したファイルを操作
+
+```bash
+for file in `ls`; do
+    echo "${file}"
+done
+```
+
+### 日本語(マルチバイト文字)を置換する
+
+```bash
+LANG=C sed 's/[\x80-\xFF]//g' PATH
+
+# ひらがな
+sed -e 's/[ぁ-ん]//g'
+sed -e 's/[\x{3041}-\x{3096}]//g'
+
+# カタカナ
+sed -e 's/[ァ-ン]//g'
+sed -e 's/[\x{30A1}-\x{30FA}]//g'
+
+# 漢字
+sed -e 's/[亜-熙]//g'
+sed -e 's/[々〇?\x{3400}-\x{9FFF}\x{F900}-\x{FAFF}\x{20000}-\x{2FFFF}]//g'
+
+# 記号
+sed -e 's/[　-】]//g'
+sed -e 's/[\x{3001}-\x{301B}]//g'
+```
+
+### 行を検索して置換
+
+```bash
+sed -e '/TARGET/ s/GET//g'
+```
+
+### 複数のファイル内の文字列をまとめて置換
+
+```bash
+# BSD
+grep -l 'SEARCH' PATH | xargs sed -i '' -e 's/SEARCH/REPLACE/g’
+
+# Linux
+grep -l 'SEARCH' PATH | xargs sed -i -e 's/SEARCH/REPLACE/g’
+```
+
+### 検索対象を挿入
+
+```bash
+sed -e 's/(string)target/¥1/'
+```
+
 ## ネットワーク
 
 ### TCP疎通確認
@@ -146,6 +232,12 @@ netstat -anp | grep :80
 
 ```bash
 curl -H "Content-Type: application/json" -X POST -d "{\\"key\\": \\"value\\"}" http://example.com
+```
+
+### Webサイトを再帰的にダウンロード
+
+```bash
+wget -rkp -linf -H example.com
 ```
 
 ## メディア
@@ -262,7 +354,7 @@ Docker内のフォアグラウンドで動作しているプロセスの標準�
 echo Hello > /proc/1/fd/1
 ```
 
-## SSH
+## openssl
 
 ### アップロード
 
@@ -276,12 +368,40 @@ scp index.html user@domain.com:/home/user/htdocs/
 scp user@domain.com:/home/user/htdocs/index.html ./
 ```
 
+### AES暗号化
+
+```bash
+$ echo foo | openssl aes-128-cbc -e -base64
+enter aes-128-cbc encryption password: 111
+Verifying - enter aes-128-cbc encryption password: 111
+U2FsdGVkX19QlLCxoc1INe3O+GnzhY4qqikSxTxujGM=
+```
+
+### AES復号化
+
+```bash
+$ echo "U2FsdGVkX19QlLCxoc1INe3O+GnzhY4qqikSxTxujGM=" | openssl aes-128-cbc -d -base64
+enter aes-128-cbc decryption password:
+foo
+```
+
 ## Node.js
 
 ### browser-sync
 
 ```bash
 browser-sync start --server --files='./**'
+```
+
+### npm
+
+リリース。
+
+```bash
+$ npm version patch # patch or minor or major
+$ git tag
+$ git push origin tags/v0.0.2
+$ npm publish
 ```
 
 ## ユーティリティ
