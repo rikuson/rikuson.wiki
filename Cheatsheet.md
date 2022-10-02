@@ -99,6 +99,13 @@ done
 
 ## 文字列
 
+### ランダムな文字列生成
+
+```bash
+$length=40
+cat /dev/urandom | base64 | fold -w $length | head -n 1
+```
+
 ### 末尾から切り取り
 
 ```bash
