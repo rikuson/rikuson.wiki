@@ -77,6 +77,14 @@ const params = window.location.search.slice(1).split('&').reduce((acc, cur) => {
 
 # Shell
 
+## 検索
+
+### 特定のディレクトリからファイル名で検索
+
+```bash
+find ./target -name '*.txt'
+```
+
 ## ファイル
 
 ### ファイルが作成されたら実行
@@ -128,6 +136,18 @@ echo ${file##foo} # .mp4
 nc -w 1 -v -z example.com 80
 ```
 
+### サービスの状態確認
+
+```bash
+netstat -anp | grep :80
+```
+
+### POSTリクエスト
+
+```bash
+curl -H "Content-Type: application/json" -X POST -d "{\\"key\\": \\"value\\"}" http://example.com
+```
+
 ## メディア
 
 ### RTSPストリームの録画
@@ -155,6 +175,57 @@ ffprobe -i input.mp4 -show_entries format=duration -v quiet -of csv="p=0" | awk 
 ```bash
 duration=`ffprobe -i input.mp4 -show_entries format=duration -v quiet -of csv="p=0" | awk '{printf("%d\n",$1)}'`
 ffmpeg -i input.mp4 -frames:v 1 -ss $((duration/10)) -t $duration -r 1 -f image2 output.jpg
+```
+
+### webmファイルをmp4に変換
+
+```bash
+ffmpeg -i input.webm -r 15 output.mp4
+```
+
+### mp4を圧縮
+
+```bash
+ffmpeg -i exapmle_original.mp4 -crf 35 exapmle_compressed.mp4 
+```
+
+## プロセス
+
+### CPU使用率
+
+```bash
+vmstat [更新時間(秒)]
+```
+
+タイムスタンプ付き
+
+```bash
+vmstat [更新時間(秒)] -t
+```
+
+### 一覧
+
+```bash
+ps
+
+# 全一覧
+ps -A
+```
+
+```bash
+top
+```
+
+### 終了
+
+```bash
+kill [PID]
+```
+
+### バックグラウンド実行
+
+```bash
+nohup [コマンド] &
 ```
 
 ## Docker
@@ -189,4 +260,44 @@ Docker内のフォアグラウンドで動作しているプロセスの標準�
 
 ```bash
 echo Hello > /proc/1/fd/1
+```
+
+## SSH
+
+### アップロード
+
+```bash
+scp index.html user@domain.com:/home/user/htdocs/
+```
+
+### ダウンロード
+
+```bash
+scp user@domain.com:/home/user/htdocs/index.html ./
+```
+
+## Node.js
+
+### browser-sync
+
+```bash
+browser-sync start --server --files='./**'
+```
+
+## ユーティリティ
+
+### 文字列をQRコード化
+
+```bash
+qrencode -t ansi 文字列
+```
+
+## PHP
+
+### phpmig
+
+最初の状態に戻す
+
+```bash
+phpmig rollback -t 0
 ```
