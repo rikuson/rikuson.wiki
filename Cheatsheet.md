@@ -87,6 +87,16 @@ inotifywait -e CREATE -mq /your/dir --format "%f" | while read LINE; do
 done
 ```
 
+### ファイルが変更されたら実行
+
+#### Mac
+
+```bash
+fswatch your/file | while read LINE; do
+  echo $LINE
+done
+```
+
 ## 文字列
 
 ### 末尾から切り取り
