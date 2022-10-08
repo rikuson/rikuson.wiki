@@ -59,6 +59,11 @@
 - UX
 - DX
 
+# AWS
+
+- リージョン &ni; アベイラビリティゾーン &ni; データセンター
+- IAMロール &ni; IAMポリシー
+
 # テスト
 
 - テスト = 評価
@@ -79,19 +84,19 @@
 # アーキテクチャ
 
 - WEBアプリ
-	- SST
-	- AJAX
-	- CSR
-	- SSR
-	- SSG
-	- ISR
+  - SST
+  - AJAX
+  - CSR
+  - SSR
+  - SSG
+  - ISR
 - CSS
-	- BEM
-	- OOCSS
-	- SMACSS
-	- ECSS
-	- Styled Component
-	- CSS in JS
+  - BEM
+  - OOCSS
+  - SMACSS
+  - ECSS
+  - Styled Component
+  - CSS in JS
 - デザインパターン
   - Strategyパターン
   - Decoratorパターン
