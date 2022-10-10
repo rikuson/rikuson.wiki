@@ -205,6 +205,7 @@
 - invoke &efDot; execute &efDot; run &efDot; call
 - expectable
 - Yet another
+- pseudo
 
 # UI
 
