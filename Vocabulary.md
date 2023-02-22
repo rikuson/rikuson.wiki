@@ -80,6 +80,8 @@
 - 原因結果グラフ = CEG
 - デシジョンテーブル = 決定表
 - JSTQB &hArr; ISTQB
+- TDD
+- BDD
 
 # アーキテクチャ
 
