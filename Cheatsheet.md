@@ -101,6 +101,24 @@ inotifywait -e CREATE -mq /your/dir --format "%f" | while read LINE; do
 done
 ```
 
+### BCDEdit
+
+## Hyper-V無効化
+
+VirtualBox を起動させたいとき、以下のコマンドを実行し Windows の再起動を行う。
+
+```shell
+$ bcdedit /set hypervisorlaunchtype off
+```
+
+## Hyper-V 有効化
+
+Docker を起動させたいときは、以下のコマンドを実行し Windows の再起動を行う。
+
+```shell
+$ bcdedit /set hypervisorlaunchtype auto
+```
+
 ### ファイルが変更されたら実行
 
 #### Mac
