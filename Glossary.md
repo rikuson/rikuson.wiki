@@ -107,11 +107,6 @@
   - Factoryパターン
   - Observerパターン = Pub/Subパターン
   - Singletoneパターン
-- 原則
-  - OCP
-  - DRY
-  - SOLID
-  - KISS
 - 思想
   - UNIX
 - DB
@@ -119,6 +114,14 @@
   - 排他制御
     - 楽観ロック &hArr; 悲観ロック
   - トランザクション制御  
+
+# 設計原則
+
+- OCP
+- DRY
+- SOLID
+- KISS
+- CQS
 
 # セキュリティ
 
