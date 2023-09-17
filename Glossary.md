@@ -122,6 +122,7 @@
 - SOLID
 - KISS
 - CQS
+- YAGNI
 
 # セキュリティ
 
