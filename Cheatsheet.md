@@ -372,6 +372,16 @@ Docker内のフォアグラウンドで動作しているプロセスの標準�
 echo Hello > /proc/1/fd/1
 ```
 
+## Ansible
+
+### 特定のタスクのみを実行
+
+目的のタスクを実行後に `Ctl-c` で強制終了。
+
+```shell
+ansible-playbook playbook.yml --step --start-at-task="ex task"
+```
+
 ## openssl
 
 ### アップロード
