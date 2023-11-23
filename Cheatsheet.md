@@ -372,6 +372,14 @@ Docker内のフォアグラウンドで動作しているプロセスの標準�
 echo Hello > /proc/1/fd/1
 ```
 
+## Kubernetes
+
+### Podを入れ替え
+
+```shell
+kubectl rollout restart deploy
+```
+
 ## Ansible
 
 ### 特定のタスクのみを実行
