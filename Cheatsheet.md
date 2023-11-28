@@ -372,6 +372,12 @@ Docker内のフォアグラウンドで動作しているプロセスの標準�
 echo Hello > /proc/1/fd/1
 ```
 
+### SIGTERMを送る
+
+```shell
+docker kill -s TERM <コンテナ名>
+```
+
 ## Kubernetes
 
 ### Podを入れ替え
