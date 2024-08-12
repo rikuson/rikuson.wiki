@@ -81,13 +81,13 @@ const params = window.location.search.slice(1).split('&').reduce((acc, cur) => {
 
 ### 特定のディレクトリからファイル名で検索
 
-```bash
+```shell
 find ./target -name '*.txt'
 ```
 
 ### 更新日がちょうど10日のファイルを見つける
 
-```bash
+```shell
 find . -mtime 10
 ```
 
@@ -95,7 +95,7 @@ find . -mtime 10
 
 ### ファイルが作成されたら実行
 
-```bash
+```shell
 inotifywait -e CREATE -mq /your/dir --format "%f" | while read LINE; do
   echo $LINE
 done
@@ -123,7 +123,7 @@ $ bcdedit /set hypervisorlaunchtype auto
 
 #### Mac
 
-```bash
+```shell
 fswatch your/file | while read LINE; do
   echo $LINE
 done
@@ -131,7 +131,7 @@ done
 
 ### 拡張子の変換
 
-```bash
+```shell
 for f in *; do
 mv $f $f.txt;
 done
@@ -141,40 +141,40 @@ done
 
 ### ランダムな文字列生成
 
-```bash
+```shell
 $length=40
 cat /dev/urandom | base64 | fold -w $length | head -n 1
 ```
 
 ### 末尾から切り取り
 
-```bash
+```shell
 file=foo.mp4
 echo ${file%.mp4} # foo
 ```
 
 ### 先頭から切り取り
 
-```bash
+```shell
 file=foo.mp4
 echo ${file##foo} # .mp4
 ```
 
 ### 置換
 
-```bash
+```shell
 sed -i -e "s/before/after/g" file.txt
 ```
 
 ### 行末に追加
 
-```bash
+```shell
 sed -i -e "$a additional" file.txt
 ```
 
 ### 追記
 
-```bash
+```shell
 cat >> file.txt << EOB
 Write something
 EOB
@@ -182,7 +182,7 @@ EOB
 
 ### lsで一覧したファイルを操作
 
-```bash
+```shell
 for file in `ls`; do
     echo "${file}"
 done
@@ -190,7 +190,7 @@ done
 
 ### 日本語(マルチバイト文字)を置換する
 
-```bash
+```shell
 LANG=C sed 's/[\x80-\xFF]//g' PATH
 
 # ひらがな
@@ -212,13 +212,13 @@ sed -e 's/[\x{3001}-\x{301B}]//g'
 
 ### 行を検索して置換
 
-```bash
+```shell
 sed -e '/TARGET/ s/GET//g'
 ```
 
 ### 複数のファイル内の文字列をまとめて置換
 
-```bash
+```shell
 # BSD
 grep -l 'SEARCH' PATH | xargs sed -i '' -e 's/SEARCH/REPLACE/g’
 
@@ -228,7 +228,7 @@ grep -l 'SEARCH' PATH | xargs sed -i -e 's/SEARCH/REPLACE/g’
 
 ### 検索対象を挿入
 
-```bash
+```shell
 sed -e 's/(string)target/¥1/'
 ```
 
@@ -236,25 +236,25 @@ sed -e 's/(string)target/¥1/'
 
 ### TCP疎通確認
 
-```bash
+```shell
 nc -w 1 -v -z example.com 80
 ```
 
 ### サービスの状態確認
 
-```bash
+```shell
 netstat -anp | grep :80
 ```
 
 ### POSTリクエスト
 
-```bash
+```shell
 curl -H "Content-Type: application/json" -X POST -d "{\\"key\\": \\"value\\"}" http://example.com
 ```
 
 ### Webサイトを再帰的にダウンロード
 
-```bash
+```shell
 wget -rkp -linf -H example.com
 ```
 
@@ -262,19 +262,19 @@ wget -rkp -linf -H example.com
 
 ### RTSPストリームの録画
 
-```bash
+```shell
 ffmpeg -i rtsp://example.com -vcodec copy -acodec copy -f mp4 -movflags faststart output.mp4
 ```
 
 ### RTSPストリームの分割録画
 
-```bash
+```shell
 ffmpeg -i rtsp://example.com -vcodec copy -acodec copy -f segment -segment_time 1800 -reset_timestamps 1 -segment_format_options movflags=+faststart output-%03d.mp4
 ```
 
 ### mp4からdurationの取得
 
-```bash
+```shell
 ffprobe -i input.mp4 -show_entries format=duration -v quiet -of csv="p=0" | awk '{printf("%d\n",$1)}'
 ```
 
@@ -282,14 +282,14 @@ ffprobe -i input.mp4 -show_entries format=duration -v quiet -of csv="p=0" | awk 
 
 動画尺の1%の位置で画像を抽出。
 
-```bash
+```shell
 duration=`ffprobe -i input.mp4 -show_entries format=duration -v quiet -of csv="p=0" | awk '{printf("%d\n",$1)}'`
 ffmpeg -i input.mp4 -frames:v 1 -ss $((duration/10)) -t $duration -r 1 -f image2 output.jpg
 ```
 
 ### webmファイルをmp4に変換
 
-```bash
+```shell
 ffmpeg -i input.webm -r 15 output.mp4
 ```
 
@@ -301,7 +301,7 @@ ffmpeg -i https://example.com/video.m3u8 -c copy output.mp4
 
 ### mp4を圧縮
 
-```bash
+```shell
 ffmpeg -i exapmle_original.mp4 -crf 35 exapmle_compressed.mp4 
 ```
 
@@ -309,38 +309,38 @@ ffmpeg -i exapmle_original.mp4 -crf 35 exapmle_compressed.mp4
 
 ### CPU使用率
 
-```bash
+```shell
 vmstat [更新時間(秒)]
 ```
 
 タイムスタンプ付き
 
-```bash
+```shell
 vmstat [更新時間(秒)] -t
 ```
 
 ### 一覧
 
-```bash
+```shell
 ps
 
 # 全一覧
 ps -A
 ```
 
-```bash
+```shell
 top
 ```
 
 ### 終了
 
-```bash
+```shell
 kill [PID]
 ```
 
 ### バックグラウンド実行
 
-```bash
+```shell
 nohup [コマンド] &
 ```
 
@@ -348,25 +348,25 @@ nohup [コマンド] &
 
 ### Dockerfileをビルド
 
-```bash
+```shell
 docker build -t <IMAGE_NAME>:<TAG> <PATH_TO_DOCKERFILE>
 ```
 
 ### コンテナイメージのエクスポート
 
-```bash
+```shell
 docker save <IMAGE_NAME> -o archive.tar
 ```
 
 ### コンテナイメージのインポート
 
-```bash
+```shell
 docker load -i archive.tar
 ```
 
 ### コンテナイメージにタグを付ける
 
-```bash
+```shell
 docker tag <IMAGE_NAME>:<TAG> <IMAGE_NAME>:<NEW_TAG>
 ```
 ### コンテナ内からDockerのログに出力
@@ -374,7 +374,7 @@ docker tag <IMAGE_NAME>:<TAG> <IMAGE_NAME>:<NEW_TAG>
 Docker内のフォアグラウンドで動作しているプロセスの標準出力はDockerのログに出力される。  
 バックグラウンドで動作しているプロセスの場合はリダイレクトする必要がある。
 
-```bash
+```shell
 echo Hello > /proc/1/fd/1
 ```
 
@@ -406,19 +406,19 @@ ansible-playbook playbook.yml --step --start-at-task="ex task"
 
 ### アップロード
 
-```bash
+```shell
 scp index.html user@domain.com:/home/user/htdocs/
 ```
 
 ### ダウンロード
 
-```bash
+```shell
 scp user@domain.com:/home/user/htdocs/index.html ./
 ```
 
 ### AES暗号化
 
-```bash
+```shell
 $ echo foo | openssl aes-128-cbc -e -base64
 enter aes-128-cbc encryption password: 111
 Verifying - enter aes-128-cbc encryption password: 111
@@ -427,7 +427,7 @@ U2FsdGVkX19QlLCxoc1INe3O+GnzhY4qqikSxTxujGM=
 
 ### AES復号化
 
-```bash
+```shell
 $ echo "U2FsdGVkX19QlLCxoc1INe3O+GnzhY4qqikSxTxujGM=" | openssl aes-128-cbc -d -base64
 enter aes-128-cbc decryption password:
 foo
@@ -437,7 +437,7 @@ foo
 
 ### browser-sync
 
-```bash
+```shell
 browser-sync start --server --files='./**'
 ```
 
@@ -445,7 +445,7 @@ browser-sync start --server --files='./**'
 
 リリース。
 
-```bash
+```shell
 $ npm version patch # patch or minor or major
 $ git tag
 $ git push origin tags/v0.0.2
@@ -456,7 +456,7 @@ $ npm publish
 
 ### 文字列をQRコード化
 
-```bash
+```shell
 qrencode -t ansi 文字列
 ```
 
@@ -466,6 +466,6 @@ qrencode -t ansi 文字列
 
 最初の状態に戻す
 
-```bash
+```shell
 phpmig rollback -t 0
 ```
