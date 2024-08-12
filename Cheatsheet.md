@@ -293,6 +293,12 @@ ffmpeg -i input.mp4 -frames:v 1 -ss $((duration/10)) -t $duration -r 1 -f image2
 ffmpeg -i input.webm -r 15 output.mp4
 ```
 
+### HLSをダウンロード
+
+```shell
+ffmpeg -i https://example.com/video.m3u8 -c copy output.mp4
+```
+
 ### mp4を圧縮
 
 ```bash
