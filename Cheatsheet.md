@@ -305,6 +305,12 @@ ffmpeg -i https://example.com/video.m3u8 -c copy output.mp4
 ffmpeg -i exapmle_original.mp4 -crf 35 exapmle_compressed.mp4 
 ```
 
+### 一定時間でファイルを分割
+
+```shell
+ffmpeg -i input.wav -f segment -segment_time 480 -c copy output_%03d.wav
+```
+
 ## プロセス
 
 ### CPU使用率
