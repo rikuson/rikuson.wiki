@@ -311,6 +311,14 @@ ffmpeg -i exapmle_original.mp4 -crf 35 exapmle_compressed.mp4
 ffmpeg -i input.wav -f segment -segment_time 480 -c copy output_%03d.wav
 ```
 
+### トランスコード
+
+HEVCハードウェアエンコードを利用して、高速にトランスコードを行う。
+
+```shell
+for file in /path/to/*.mp4; do ffmpeg -n -i "$file" -vf "scale=854:480" -r 29 -c:v hevc_videotoolbox -tag:v hvc1 "$(dirname "$file")/@Transcode/$(basename "${file%.mp4}").mobile480p.mp4"; done
+```
+
 ## プロセス
 
 ### CPU使用率
